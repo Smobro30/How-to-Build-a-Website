@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🤖 How to Make Gemini Build Websites For You!</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            color: #fff;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            padding: 60px 20px 40px;
+            animation: fadeInDown 1s ease;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h1 {
+            font-size: 3em;
+            text-shadow: 3px 3px 10px rgba(0,0,0,0.3);
+            margin-bottom: 15px;
+            animation: glow 2s infinite alternate;
+        }
+
+        @keyframes glow {
+            from { text-shadow: 3px 3px 10px rgba(0,0,0,0.3); }
+            to { text-shadow: 0 0 20px rgba(255,255,255,0.8), 0 0 30px rgba(255,255,255,0.5); }
+        }
+
+        .subtitle {
+            font-size: 1.3em;
+            opacity: 0.9;
+            margin-bottom: 10px;
+        }
+
+        .tagline {
+            font-size: 1.1em;
+            opacity: 0.8;
+            font-style: italic;
+        }
+
+        .section {
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(15px);
+            border-radius: 25px;
+            padding: 35px;
+            margin: 25px 0;
+            border: 2px solid rgba(255,255,255,0.3);
+            box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+            transition: all 0.4s ease;
+            animation: fadeIn 0.6s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .section:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 12px 40px rgba(0,0,0,0.3);
+            border-color: rgba(255,255,255,0.5);
+        }
+
+        .section h2 {
+            font-size: 2.2em;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .section h3 {
+            font-size: 1.5em;
+            margin: 25px 0 15px;
+            color: #ffd700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .emoji {
+            display: inline-block;
+            animation: bounce 2s infinite;
+            font-size: 1.2em;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        .prompt-box {
+            background: rgba(0,0,0,0.3);
+            border-left: 5px solid #00ff88;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 10px;
+            font-family: 'Courier New', monospace;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .prompt-box:hover {
+            background: rgba(0,0,0,0.4);
+            transform: translateX(5px);
+        }
+
+        .prompt-label {
+            background: #00ff88;
+            color: #000;
+            padding: 5px 15px;
+            border-radius: 5px;
+            font-weight: bold;
+            display: inline-block;
+            margin-bottom: 10px;
+            font-size: 0.9em;
+        }
+
+        .good {
+            border-left-color: #00ff88;
+        }
+
+        .good .prompt-label {
+            background: #00ff88;
+        }
+
+        .bad {
+            border-left-color: #ff4757;
+        }
+
+        .bad .prompt-label {
+            background: #ff4757;
+        }
+
+        .pro {
+            border-left-color: #ffd700;
+        }
+
+        .pro .prompt-label {
+            background: #ffd700;
+        }
+
+        .tip-box {
+            background: rgba(255,215,0,0.2);
+            border: 2px solid #ffd700;
+            padding: 20px;
+            border-radius: 15px;
+            margin: 20px 0;
+        }
+
+        .tip-box strong {
+            color: #ffd700;
+            font-size: 1.1em;
+        }
+
+        .warning-box {
+            background: rgba(255,71,87,0.2);
+            border: 2px solid #ff4757;
+            padding: 20px;
+            border-radius: 15px;
+            margin: 20px 0;
+        }
+
+        .warning-box strong {
+            color: #ff4757;
+            font-size: 1.1em;
+        }
+
+        .interactive-demo {
+            background: rgba(255,255,255,0.1);
+            padding: 25px;
+            border-radius: 15px;
+            margin: 20px 0;
+        }
+
+        button {
+            background: linear-gradient(45deg, #00ff88, #00d4ff);
+            color: #000;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-size: 1.1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 10px 10px 10px 0;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        button:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 6px 20px rgba(0,255,136,0.4);
+        }
+
+        button:active {
+            transform: translateY(-1px) scale(1.02);
+        }
+
+        .copy-btn {
+            background: linear-gradient(45deg, #764ba2, #667eea);
+            color: #fff;
+            padding: 10px 20px;
+            font-size: 0.9em;
+        }
+
+        .checklist {
+            list-style: none;
+            margin: 20px 0;
+        }
+
+        .checklist li {
+            padding: 12px 12px 12px 45px;
+            margin: 10px 0;
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+            position: relative;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .checklist li:hover {
+            background: rgba(255,255,255,0.2);
+            transform: translateX(5px);
+        }
+
+        .checklist li:before {
+            content: '☐';
+            position: absolute;
+            left: 15px;
+            font-size: 1.5em;
+            transition: all 0.3s ease;
+        }
+
+        .checklist li.checked:before {
+            content: '☑';
+            color: #00ff88;
+        }
+
+        .checklist li.checked {
+            background: rgba(0,255,136,0.2);
+            text-decoration: line-through;
+            opacity: 0.7;
+        }
+
+        .examples-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .example-card {
+            background: rgba(255,255,255,0.1);
+            padding: 20px;
+            border-radius: 15px;
+            border: 2px solid rgba(255,255,255,0.2);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .example-card:hover {
+            transform: scale(1.05);
+            border-color: #00ff88;
+            background: rgba(255,255,255,0.2);
+        }
+
+        .example-card h4 {
+            font-size: 1.3em;
+            margin-bottom: 10px;
+            color: #00ff88;
+        }
+
+        #promptBuilder {
+            background: rgba(0,0,0,0.4);
+            padding: 20px;
+            border-radius: 15px;
+            margin: 20px 0;
+        }
+
+        #promptBuilder textarea {
+            width: 100%;
+            min-height: 150px;
+            background: rgba(255,255,255,0.1);
+            color: #fff;
+            border: 2px solid rgba(255,255,255,0.3);
+            border-radius: 10px;
+            padding: 15px;
+            font-family: 'Courier New', monospace;
+            font-size: 1em;
+            resize: vertical;
+        }
+
+        #promptBuilder textarea:focus {
+            outline: none;
+            border-color: #00ff88;
+            background: rgba(255,255,255,0.15);
+        }
+
+        .prompt-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 15px 0;
+        }
+
+        .option-tag {
+            background: rgba(255,255,255,0.2);
+            padding: 8px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .option-tag:hover {
+            background: rgba(255,255,255,0.3);
+        }
+
+        .option-tag.selected {
+            background: #00ff88;
+            color: #000;
+            border-color: #00d4ff;
+            font-weight: bold;
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            opacity: 0.8;
+        }
+
+        .floating {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        #progressBar {
+            width: 100%;
+            height: 8px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 10px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+
+        #progressFill {
+            height: 100%;
+            background: linear-gradient(90deg, #00ff88, #00d4ff);
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+
+        .score-display {
+            text-align: center;
+            font-size: 1.5em;
+            margin: 20px 0;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🤖 Gemini Website Prompting Guide</h1>
+            <p class="subtitle">The Lazy Developer's Secret Weapon</p>
+            <p class="tagline">"Why code when you can just... ask nicely?" 😎</p>
+        </header>
+
+        <div id="progressBar">
+            <div id="progressFill"></div>
+        </div>
+        <div class="score-display">🎯 Completion: <span id="scoreDisplay">0%</span></div>
+
+        <!-- Introduction -->
+        <div class="section">
+            <h2><span class="emoji">🎯</span> The Big Idea</h2>
+            <p style="font-size: 1.2em;">Instead of learning HTML, CSS, and JavaScript (boring! 😴), just tell Gemini what you want, and it'll build the entire website for you in a single HTML file!</p>
+            
+            <div class="tip-box">
+                <strong>💡 Pro Tip:</strong> The better your prompt, the better your website. It's like ordering at a restaurant - the more specific you are, the more likely you'll get exactly what you want!
+            </div>
+
+            <p style="margin-top: 20px;">This guide will teach you how to craft prompts that make Gemini create amazing, interactive, silly websites with HTML, CSS, and JavaScript all bundled into one neat file! 📦</p>
+        </div>
+
+        <!-- Anatomy of a Good Prompt -->
+        <div class="section">
+            <h2><span class="emoji">🧬</span> Anatomy of a Perfect Prompt</h2>
+            
+            <h3>🎨 The Essential Ingredients:</h3>
+            <ul class="checklist" id="checklist1">
+                <li onclick="toggleCheck(this)"><strong>What</strong> - Describe what type of website (portfolio, game, tutorial, etc.)</li>
+                <li onclick="toggleCheck(this)"><strong>Style</strong> - Visual vibe (silly, professional, retro, futuristic, etc.)</li>
+                <li onclick="toggleCheck(this)"><strong>Features</strong> - Interactive elements you want (buttons, forms, animations, etc.)</li>
+                <li onclick="toggleCheck(this)"><strong>Tech Stack</strong> - Mention "single HTML file with CSS and JavaScript"</li>
+                <li onclick="toggleCheck(this)"><strong>Special Sauce</strong> - Any quirky extras (easter eggs, sounds, animations, etc.)</li>
+            </ul>
+
+            <div class="interactive-demo">
+                <h3>📝 Let's Compare:</h3>
+                
+                <div class="prompt-box bad">
+                    <div class="prompt-label">❌ BAD PROMPT</div>
+                    <p>"Make me a website"</p>
+                </div>
+                
+                <p style="margin: 20px 0; text-align: center; font-size: 1.5em;">⬇️ vs ⬇️</p>
+                
+                <div class="prompt-box good">
+                    <div class="prompt-label">✅ GOOD PROMPT</div>
+                    <p>"Create a single HTML file website that's a silly interactive quiz about cats. Make it colorful with gradients, include funny animations when you click buttons, keep score, and show cat emojis everywhere. Add CSS for styling and JavaScript for interactivity. Make it feel playful and fun!"</p>
+                </div>
+                
+                <button onclick="explainDifference()">🔍 Why is the second one better?</button>
+                <div id="explanation" style="display:none; margin-top: 20px; padding: 20px; background: rgba(0,255,136,0.2); border-radius: 10px;">
+                    <p><strong>Here's why it's better:</strong></p>
+                    <ul style="margin-left: 20px; margin-top: 10px;">
+                        <li>✅ Specific type: "interactive quiz about cats"</li>
+                        <li>✅ Style defined: "colorful with gradients"</li>
+                        <li>✅ Features listed: animations, buttons, score keeping</li>
+                        <li>✅ Tech specified: "single HTML file" with CSS and JS</li>
+                        <li>✅ Personality: "silly", "playful", "fun"</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Prompt Examples -->
+        <div class="section">
+            <h2><span class="emoji">💎</span> Copy-Paste Prompt Templates</h2>
+            <p>Steal these prompts and customize them! Change the words in [brackets] to match what you want.</p>
+
+            <div class="examples-grid">
+                <div class="example-card" onclick="showPromptDetail('portfolio')">
+                    <h4>🎨 Portfolio Site</h4>
+                    <p>Showcase your work in style</p>
+                </div>
+                
+                <div class="example-card" onclick="showPromptDetail('game')">
+                    <h4>🎮 Mini Game</h4>
+                    <p>Interactive browser game</p>
+                </div>
+                
+                <div class="example-card" onclick="showPromptDetail('quiz')">
+                    <h4>🧠 Quiz/Trivia</h4>
+                    <p>Test knowledge, track scores</p>
+                </div>
+                
+                <div class="example-card" onclick="showPromptDetail('calculator')">
+                    <h4>🧮 Calculator/Tool</h4>
+                    <p>Useful interactive tool</p>
+                </div>
+                
+                <div class="example-card" onclick="showPromptDetail('story')">
+                    <h4>📚 Interactive Story</h4>
+                    <p>Choose-your-own-adventure</p>
+                </div>
+                
+                <div class="example-card" onclick="showPromptDetail('landing')">
+                    <h4>🚀 Landing Page</h4>
+                    <p>Product showcase page</p>
+                </div>
+            </div>
+
+            <div id="promptDetails" style="margin-top: 30px;"></div>
+        </div>
+
+        <!-- Interactive Prompt Builder -->
+        <div class="section">
+            <h2><span class="emoji floating">🏗️</span> Build Your Own Prompt!</h2>
+            <p>Click the options below and watch your prompt build automatically!</p>
+
+            <div id="promptBuilder">
+                <h3>Step 1: Pick a Website Type</h3>
+                <div class="prompt-options" id="typeOptions">
+                    <span class="option-tag" onclick="selectOption('type', 'portfolio', this)">Portfolio</span>
+                    <span class="option-tag" onclick="selectOption('type', 'game', this)">Game</span>
+                    <span class="option-tag" onclick="selectOption('type', 'quiz', this)">Quiz</span>
+                    <span class="option-tag" onclick="selectOption('type', 'calculator', this)">Calculator</span>
+                    <span class="option-tag" onclick="selectOption('type', 'story', this)">Interactive Story</span>
+                    <span class="option-tag" onclick="selectOption('type', 'dashboard', this)">Dashboard</span>
+                </div>
+
+                <h3>Step 2: Choose a Vibe</h3>
+                <div class="prompt-options" id="vibeOptions">
+                    <span class="option-tag" onclick="selectOption('vibe', 'silly and fun', this)">Silly & Fun 🎪</span>
+                    <span class="option-tag" onclick="selectOption('vibe', 'professional', this)">Professional 💼</span>
+                    <span class="option-tag" onclick="selectOption('vibe', 'retro 80s', this)">Retro 80s 📼</span>
+                    <span class="option-tag" onclick="selectOption('vibe', 'dark and mysterious', this)">Dark & Mysterious 🌙</span>
+                    <span class="option-tag" onclick="selectOption('vibe', 'colorful and energetic', this)">Colorful & Energetic 🌈</span>
+                    <span class="option-tag" onclick="selectOption('vibe', 'minimalist', this)">Minimalist ⚪</span>
+                </div>
+
+                <h3>Step 3: Add Interactive Features</h3>
+                <div class="prompt-options" id="featureOptions">
+                    <span class="option-tag" onclick="toggleOption('features', 'animations', this)">Animations 💫</span>
+                    <span class="option-tag" onclick="toggleOption('features', 'sound effects', this)">Sound Effects 🔊</span>
+                    <span class="option-tag" onclick="toggleOption('features', 'drag and drop', this)">Drag & Drop 🎯</span>
+                    <span class="option-tag" onclick="toggleOption('features', 'score tracking', this)">Score Tracking 📊</span>
+                    <span class="option-tag" onclick="toggleOption('features', 'local storage', this)">Save Progress 💾</span>
+                    <span class="option-tag" onclick="toggleOption('features', 'easter eggs', this)">Easter Eggs 🥚</span>
+                </div>
+
+                <h3>Your Generated Prompt:</h3>
+                <textarea id="generatedPrompt" placeholder="Select options above to generate your prompt!"></textarea>
+                
+                <button onclick="copyPrompt()">📋 Copy to Clipboard</button>
+                <button onclick="resetBuilder()">🔄 Start Over</button>
+            </div>
+        </div>
+
+        <!-- Pro Tips -->
+        <div class="section">
+            <h2><span class="emoji">🎓</span> Pro Prompting Secrets</h2>
+
+            <div class="tip-box">
+                <strong>🚀 Power Words:</strong> Use these magic words to get better results!
+                <ul style="margin-left: 20px; margin-top: 10px;">
+                    <li><strong>"Interactive"</strong> - Makes things clickable and fun</li>
+                    <li><strong>"Responsive"</strong> - Works on phones and tablets</li>
+                    <li><strong>"Animated"</strong> - Things move and bounce</li>
+                    <li><strong>"Single HTML file"</strong> - Everything in one place</li>
+                    <li><strong>"With embedded CSS and JavaScript"</strong> - Specifies the tech</li>
+                </ul>
+            </div>
+
+            <h3>🎯 Specificity Scale:</h3>
+            <div class="prompt-box">
+                <div class="prompt-label">❌ Too Vague</div>
+                <p>"Make it colorful"</p>
+            </div>
+            
+            <div class="prompt-box good">
+                <div class="prompt-label">✅ Just Right</div>
+                <p>"Use a purple and pink gradient background with yellow accent buttons"</p>
+            </div>
+            
+            <div class="prompt-box bad">
+                <div class="prompt-label">⚠️ Too Specific</div>
+                <p>"Use exactly #667eea and #764ba2 at 45 degrees with CSS transform: rotate(45deg)"</p>
+            </div>
+
+            <div class="warning-box">
+                <strong>⚠️ Common Mistakes to Avoid:</strong>
+                <ul style="margin-left: 20px; margin-top: 10px;">
+                    <li>Don't say "code" when you can describe the result</li>
+                    <li>Don't specify exact code syntax (let Gemini figure it out)</li>
+                    <li>Don't forget to mention "single HTML file"</li>
+                    <li>Don't be too polite - Gemini doesn't need "please" 100 times 😄</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Real Examples -->
+        <div class="section">
+            <h2><span class="emoji">🌟</span> Real-World Prompt Examples</h2>
+
+            <div class="prompt-box pro">
+                <div class="prompt-label">🏆 PRO PROMPT #1</div>
+                <p>"Create a single HTML file that's a retro 80s style calculator. Use bright neon colors (pink, cyan, yellow) against a dark purple background. Make the buttons glow when you hover over them. Include basic operations (+, -, ×, ÷) and add a satisfying 'beep' sound effect when buttons are clicked. Style it with CSS to look like an old electronic calculator with a digital display. Use JavaScript for all the calculation logic. Make it feel nostalgic and fun!"</p>
+                <button class="copy-btn" onclick="copyText(this.previousElementSibling.textContent)">📋 Copy</button>
+            </div>
+
+            <div class="prompt-box pro">
+                <div class="prompt-label">🏆 PRO PROMPT #2</div>
+                <p>"Build an interactive 'Would You Rather' game in a single HTML file. Present users with silly choices like 'Would you rather fight 100 duck-sized horses or 1 horse-sized duck?' Keep track of how many questions they've answered. Use bright, playful colors with CSS animations. When they click an answer, show a funny GIF or emoji reaction. Include a share button at the end. Make it mobile-friendly and add some background music (optional toggle). Use JavaScript to randomize questions from an array."</p>
+                <button class="copy-btn" onclick="copyText(this.previousElementSibling.textContent)">📋 Copy</button>
+            </div>
+
+            <div class="prompt-box pro">
+                <div class="prompt-label">🏆 PRO PROMPT #3</div>
+                <p>"Design a personal portfolio landing page as a single HTML file with a space theme. Include shooting stars, floating planets, and a starry background. Add smooth scrolling sections for 'About Me', 'Projects', and 'Contact'. Make project cards flip when you hover over them to reveal details. Include a working contact form (email validation with JavaScript). Use CSS animations for a smooth parallax scrolling effect. Add a dark/light mode toggle. Make it look professional but with playful space-themed easter eggs (clicking on planets makes them spin, etc.)"</p>
+                <button class="copy-btn" onclick="copyText(this.previousElementSibling.textContent)">📋 Copy</button>
+            </div>
+        </div>
+
+        <!-- Quick Reference -->
+        <div class="section">
+            <h2><span class="emoji">📖</span> Quick Reference Cheat Sheet</h2>
+
+            <h3>🎨 Style Keywords:</h3>
+            <div class="prompt-options">
+                <span class="option-tag">Minimalist</span>
+                <span class="option-tag">Retro</span>
+                <span class="option-tag">Futuristic</span>
+                <span class="option-tag">Playful</span>
+                <span class="option-tag">Professional</span>
+                <span class="option-tag">Dark Mode</span>
+                <span class="option-tag">Glassmorphism</span>
+                <span class="option-tag">Neumorphism</span>
+                <span class="option-tag">Brutalist</span>
+                <span class="option-tag">Vintage</span>
+            </div>
+
+            <h3>⚡ Interactive Features:</h3>
+            <div class="prompt-options">
+                <span class="option-tag">Hover Effects</span>
+                <span class="option-tag">Click Animations</span>
+                <span class="option-tag">Drag & Drop</span>
+                <span class="option-tag">Scroll Animations</span>
+                <span class="option-tag">Modal Popups</span>
+                <span class="option-tag">Tabs/Accordion</span>
+                <span class="option-tag">Form Validation</span>
+                <span class="option-tag">Local Storage</span>
+                <span class="option-tag">Countdown Timer</span>
+                <span class="option-tag">Progress Bar</span>
+            </div>
+
+            <h3>🎭 Fun Additions:</h3>
+            <div class="prompt-options">
+                <span class="option-tag">Easter Eggs</span>
+                <span class="option-tag">Confetti Effects</span>
+                <span class="option-tag">Sound Effects</span>
+                <span class="option-tag">Particle Systems</span>
+                <span class="option-tag">Typing Effect</span>
+                <span class="option-tag">Random Generators</span>
+                <span class="option-tag">Achievement System</span>
+                <span class="option-tag">Dark Mode Toggle</span>
+            </div>
+        </div>
+
+        <!-- Final Tips -->
+        <div class="section">
+            <h2><span class="emoji">🎉</span> Final Boss Tips</h2>
+
+            <ol style="font-size: 1.1em; line-height: 2; margin-left: 30px;">
+                <li><strong>Iterate!</strong> If the first result isn't perfect, ask Gemini to modify it: "Make the colors more vibrant" or "Add more animations"</li>
+                <li><strong>Be Descriptive:</strong> Instead of "make it cool", say "add a glowing neon border that pulses"</li>
+                <li><strong>Think Mobile:</strong> Always mention "responsive" or "mobile-friendly"</li>
+                <li><strong>Test Ideas:</strong> Don't be afraid to ask for weird combinations! "Retro 80s meets cyberpunk"</li>
+                <li><strong>Save Your Prompts:</strong> When you craft a good one, save it for future projects!</li>
+                <li><strong>Have Fun:</strong> The sillier your ideas, the more fun the result! 🎈</li>
+            </ol>
+
+            <div class="tip-box" style="margin-top: 30px; text-align: center; font-size: 1.2em;">
+                <strong>🧙‍♂️ The Ultimate Secret:</strong><br>
+                You don't need to know how to code to make websites.<br>
+                You just need to know how to <em>describe</em> what you want!<br>
+                <span style="font-size: 1.5em; margin-top: 15px; display: block;">✨🎨🚀</span>
+            </div>
+        </div>
+
+        <footer>
+            <p style="font-size: 1.2em; margin-bottom: 10px;">Now go forth and prompt! 🚀</p>
+            <p>Remember: The only bad prompt is the one you don't try! 💪</p>
+            <p style="margin-top: 20px; opacity: 0.7; font-size: 0.9em;">
+                Made with ❤️ and zero actual coding knowledge<br>
+                (Just really good prompting skills 😎)
+            </p>
+        </footer>
+    </div>
+
+    <script>
+        // Progress tracking
+        let completedSections = 0;
+        const totalSections = 5;
+
+        function updateProgress() {
+            completedSections++;
+            const percentage = (completedSections / totalSections) * 100;
+            document.getElementById('progressFill').style.width = percentage + '%';
+            document.getElementById('scoreDisplay').textContent = Math.round(percentage) + '%';
+            
+            if (percentage >= 100) {
+                celebrate();
+            }
+        }
+
+        // Checklist functionality
+        function toggleCheck(element) {
+            element.classList.toggle('checked');
+            updateProgress();
+        }
+
+        // Explanation
+        function explainDifference() {
+            const explanation = document.getElementById('explanation');
+            explanation.style.display = explanation.style.display === 'none' ? 'block' : 'none';
+            updateProgress();
+        }
+
+        // Prompt details
+        const promptTemplates = {
+            portfolio: {
+                title: '🎨 Portfolio Website Prompt',
+                prompt: `Create a single HTML file portfolio website that showcases my [work/projects/art]. Use a [modern/minimal/creative] design with smooth scroll animations. Include sections for About Me, My Work (with project cards that expand on click), Skills, and Contact. Add hover effects on project thumbnails. Use a [color scheme] with gradient backgrounds. Make it responsive for mobile devices. Include CSS for all styling and JavaScript for smooth scrolling and interactive elements.`
+            },
+            game: {
+                title: '🎮 Mini Game Prompt',
+                prompt: `Build a [type of game - e.g., memory match, whack-a-mole, tic-tac-toe] game as a single HTML file. Make it [silly/challenging/relaxing] with [bright/dark/pastel] colors. Include a score counter, timer, and start/reset buttons. Add fun sound effects when you [click/win/lose]. Use CSS for game board styling with hover animations. JavaScript should handle all game logic, score tracking, and win/lose conditions. Add celebration confetti when the player wins!`
+            },
+            quiz: {
+                title: '🧠 Quiz/Trivia Prompt',
+                prompt: `Create an interactive quiz about [topic] in a single HTML file. Include [5-10] multiple choice questions with [funny/interesting/challenging] answers. Track the score and show results at the end with a [funny/encouraging] message. Add progress bar showing which question you're on. Use [vibrant/professional/playful] colors with CSS animations when selecting answers. JavaScript handles question logic, score calculation, and result display. Make it shareable with a "Share Score" button.`
+            },
+            calculator: {
+                title: '🧮 Calculator/Tool Prompt',
+                prompt: `Design a [type - e.g., tip calculator, BMI calculator, unit converter] as a single HTML file. Make it look like a [modern/retro/futuristic] device with [specific colors]. Include input fields, operation buttons, and clear display of results. Add hover effects and click animations on buttons. Use CSS for a clean, intuitive layout. JavaScript handles all calculations with input validation. Include a clear/reset button. Make it mobile-friendly and easy to use.`
+            },
+            story: {
+                title: '📚 Interactive Story Prompt',
+                prompt: `Build a choose-your-own-adventure story in a single HTML file. The story is about [theme/topic]. Present choices as clickable buttons that lead to different story paths. Include [3-5] different endings. Use [atmospheric/playful/mysterious] styling with background images that change based on the story path. Add typing effect for text reveal. Use CSS for immersive styling and transitions. JavaScript manages story flow, choices, and endings. Include a restart button at the end.`
+            },
+            landing: {
+                title: '🚀 Landing Page Prompt',
+                prompt: `Create a landing page for [product/service/event] as a single HTML file. Make it [professional/exciting/elegant] with a hero section, features section, testimonials, and call-to-action button. Use [color scheme] with a gradient background. Include smooth scroll animations, parallax effects, and hover animations on buttons. Add a countdown timer for [launch/event]. Use CSS for modern, responsive layout. JavaScript handles smooth scrolling, countdown, and form validation. Make it conversion-focused!`
+            }
+        };
+
+        function showPromptDetail(type) {
+            const template = promptTemplates[type];
+            const detailsDiv = document.getElementById('promptDetails');
+            detailsDiv.innerHTML = `
+                <div style="background: rgba(0,0,0,0.3); padding: 25px; border-radius: 15px; border: 2px solid #00ff88;">
+                    <h3 style="color: #00ff88; margin-bottom: 15px;">${template.title}</h3>
+                    <p style="font-family: 'Courier New', monospace; font-size: 1.1em; line-height: 1.8;">${template.prompt}</p>
+                    <button class="copy-btn" onclick="copyText('${template.prompt.replace(/'/g, "\\'")}')">📋 Copy This Prompt</button>
+                </div>
+            `;
+            detailsDiv.scrollIntoView({ behavior: 'smooth' });
+            updateProgress();
+        }
+
+        // Interactive Prompt Builder
+        const promptParts = {
+            type: '',
+            vibe: '',
+            features: []
+        };
+
+        function selectOption(category, value, element) {
+            // Remove selected class from siblings
+            const parent = element.parentElement;
+            parent.querySelectorAll('.option-tag').forEach(tag => {
+                tag.classList.remove('selected');
+            });
+            
+            // Add selected class to clicked element
+            element.classList.add('selected');
+            
+            promptParts[category] = value;
+            generatePrompt();
+        }
+
+        function toggleOption(category, value, element) {
+            element.classList.toggle('selected');
+            
+            if (element.classList.contains('selected')) {
+                promptParts[category].push(value);
+            } else {
+                const index = promptParts[category].indexOf(value);
+                if (index > -1) {
+                    promptParts[category].splice(index, 1);
+                }
+            }
+            
+            generatePrompt();
+        }
+
+        function generatePrompt() {
+            let prompt = '';
+            
+            if (promptParts.type) {
+                prompt += `Create a single HTML file ${promptParts.type} website`;
+            }
+            
+            if (promptParts.vibe) {
+                prompt += ` with a ${promptParts.vibe} style`;
+            }
+            
+            if (promptParts.features.length > 0) {
+                prompt += `. Include ${promptParts.features.join(', ')}`;
+            }
+            
+            if (prompt) {
+                prompt += '. Make it interactive and engaging. Use embedded CSS for styling and JavaScript for all interactive features. Make it responsive and mobile-friendly.';
+            }
+            
+            document.getElementById('generatedPrompt').value = prompt;
+            
+            if (promptParts.type && promptParts.vibe && promptParts.features.length > 0) {
+                updateProgress();
+            }
+        }
+
+        function copyPrompt() {
+            const textarea = document.getElementById('generatedPrompt');
+            if (textarea.value) {
+                copyText(textarea.value);
+            } else {
+                alert('Select some options first! 👆');
+            }
+        }
+
+        function resetBuilder() {
+            promptParts.type = '';
+            promptParts.vibe = '';
+            promptParts.features = [];
+            
+            document.querySelectorAll('.option-tag').forEach(tag => {
+                tag.classList.remove('selected');
+            });
+            
+            document.getElementById('generatedPrompt').value = '';
+        }
+
+        // Copy to clipboard
+        function copyText(text) {
+            navigator.clipboard.writeText(text).then(() => {
+                alert('✅ Copied to clipboard! Now paste it into Gemini!');
+            }).catch(() => {
+                alert('❌ Failed to copy. Try selecting and copying manually!');
+            });
+        }
+
+        // Celebration
+        function celebrate() {
+            alert('🎉 Congratulations! You\'re now a prompt master! Go make some amazing websites!');
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            // Smooth scroll for better UX
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    document.querySelector(this.getAttribute('href')).scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+</html>
